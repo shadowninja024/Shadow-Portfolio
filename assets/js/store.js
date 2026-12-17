@@ -1,191 +1,128 @@
 (() => {
   const STORAGE_KEY = "SHADOW_PORTFOLIO_LIVE_V2";
-  const CHANNEL_NAME = "SHADOW_PORTFOLIO_SYNC_V2";
+  const DEFAULT_API_URL = "https://shadow-portfolio-api.shadowninja.workers.dev";
 
-  function deepClone(obj) {
-    return JSON.parse(JSON.stringify(obj));
+  function cloneDefault() {
+    const base = window.DEFAULT_PORTFOLIO || { config: {}, stack: [], projects: [] };
+    return JSON.parse(JSON.stringify(base));
   }
 
-  function getDefaults() {
-    const base = window.DEFAULT_PORTFOLIO || {};
-    return {
-      config: Object.assign(
-        {
-          brandName: "SHADOW",
-          brandTag: "HUB",
-          heroBadge: "FREE & OPEN SOURCE // COMMUNITY HUB",
-          heroTitleLine1: "Building",
-          heroHighlight: "Futuristic",
-          heroTitleLine2: "Tools For Everyone.",
-          heroSubtitle: "",
-          primaryCtaText: "Explore Projects",
-          secondaryCtaText: "View Source on GitHub",
-          githubUrl: "https://github.com/shadowninja024",
-          stat1Value: "",
-          stat1Label: "Live Apps",
-          stat2Value: "100%",
-          stat2Label: "Free Access",
-          stat3Value: "GitHub",
-          stat3Label: "Open Hosted",
-          stackEyebrow: "// ARCHITECTURE",
-          stackTitlePrefix: "Powered By",
-          stackTitleHighlight: "Zero-Cost",
-          stackTitleSuffix: "Tech",
-          aboutEyebrow: "// ABOUT",
-          aboutTitlePrefix: "Built for the",
-          aboutTitleHighlight: "Community",
-          aboutText: "",
-          aboutCtaText: "Follow on GitHub",
-          footerText: "SHADOW. Hosted free on GitHub Pages.",
-          backendApiUrl: "",
-          adminPin: "1234"
-        },
-        base.config || {}
-      ),
-      stack: Array.isArray(base.stack) ? deepClone(base.stack) : [],
-      projects: Array.isArray(base.projects) ? deepClone(base.projects) : []
-    };
-  }
+  function normalizeState(raw) {
+    const fallback = cloneDefault();
+    const source = raw && typeof raw === "object" && raw.portfolio && typeof raw.portfolio === "object"
+      ? raw.portfolio
+      : (raw && typeof raw === "object" ? raw : {});
 
-  function normalizeState(rawObj) {
-    const def = getDefaults();
-    if (!rawObj || typeof rawObj !== "object") return def;
-    const mergedCfg = Object.assign({}, def.config, rawObj.config || {});
-    // Never overwrite backendApiUrl with empty string if defaults had one
-    if (!mergedCfg.backendApiUrl && def.config.backendApiUrl) {
-      mergedCfg.backendApiUrl = def.config.backendApiUrl;
+    const mergedConfig = Object.assign({}, fallback.config, source.config || {});
+    if (!mergedConfig.backendApiUrl) {
+      mergedConfig.backendApiUrl = DEFAULT_API_URL;
     }
+
     return {
-      config: mergedCfg,
-      stack: Array.isArray(rawObj.stack) ? rawObj.stack : def.stack,
-      projects: Array.isArray(rawObj.projects) ? rawObj.projects : def.projects
+      config: mergedConfig,
+      stack: Array.isArray(source.stack) ? source.stack : fallback.stack,
+      projects: Array.isArray(source.projects) ? source.projects : fallback.projects
     };
   }
 
   function loadLocalState() {
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) return getDefaults();
-      return normalizeState(JSON.parse(saved));
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return normalizeState(cloneDefault());
+      return normalizeState(JSON.parse(raw));
     } catch (_) {
-      return getDefaults();
+      return normalizeState(cloneDefault());
     }
   }
 
-  function saveLocalState(state, broadcast = true) {
-    const normalized = normalizeState(state);
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
-    if (broadcast && typeof BroadcastChannel !== "undefined") {
-      try {
-        const ch = new BroadcastChannel(CHANNEL_NAME);
-        ch.postMessage({ type: "PORTFOLIO_UPDATED", payload: normalized });
-        ch.close();
-      } catch (_) {}
+  function saveLocalState(nextState, bumpVersion = true) {
+    const normalized = normalizeState(nextState);
+    if (bumpVersion) {
+      normalized.config.updatedAt = Date.now();
     }
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+    } catch (_) {}
     return normalized;
   }
 
   function resetLocalState() {
-    const def = getDefaults();
-    saveLocalState(def, true);
-    return def;
+    const fresh = normalizeState(cloneDefault());
+    fresh.config.updatedAt = Date.now();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+    } catch (_) {}
+    return fresh;
   }
 
-  function getApiBase(state) {
-    const url = (state && state.config && state.config.backendApiUrl) || "";
-    return url.trim().replace(/\/+$/, "");
+  function buildEndpointUrl(apiUrl) {
+    const clean = String(apiUrl || DEFAULT_API_URL).trim().replace(/\/+$/, "");
+    if (!clean) return "";
+    if (clean.endsWith("/api/portfolio")) return clean;
+    return `${clean}/api/portfolio`;
   }
 
-  async function fetchRemoteState(state) {
-    const base = getApiBase(state);
-    if (!base) return null;
-    const res = await fetch(`${base}/api/portfolio`, {
+  async function fetchRemoteState(apiUrl) {
+    const endpoint = buildEndpointUrl(apiUrl);
+    if (!endpoint) return null;
+    const sep = endpoint.includes("?") ? "&" : "?";
+    const res = await fetch(`${endpoint}${sep}_t=${Date.now()}`, {
       method: "GET",
-      headers: { Accept: "application/json" },
-      cache: "no-store"
+      cache: "no-store",
+      headers: { "Accept": "application/json" }
     });
-    if (!res.ok) throw new Error(`Remote GET failed (${res.status})`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = await res.json();
     const payload = data && data.portfolio ? data.portfolio : data;
+    if (!payload || typeof payload !== "object") return null;
+    if (!payload.config && !Array.isArray(payload.projects) && !Array.isArray(payload.stack)) {
+      return null;
+    }
     return normalizeState(payload);
   }
 
-  async function saveRemoteState(state, adminToken) {
-    const base = getApiBase(state);
-    if (!base) {
-      return { ok: false, global: false, message: "No Backend API URL configured (saved locally in browser)." };
+  async function saveRemoteState(nextState, adminToken) {
+    const normalized = normalizeState(nextState);
+    const endpoint = buildEndpointUrl(normalized.config.backendApiUrl);
+    if (!endpoint) {
+      throw new Error("No backend worker URL configured");
     }
+
     const headers = {
-      "Content-Type": "application/json",
-      Accept: "application/json"
+      "Content-Type": "application/json"
     };
     if (adminToken) {
       headers["Authorization"] = `Bearer ${adminToken}`;
       headers["X-Admin-Token"] = adminToken;
     }
-    const res = await fetch(`${base}/api/portfolio`, {
+
+    const res = await fetch(endpoint, {
       method: "PUT",
       headers,
-      body: JSON.stringify({ portfolio: normalizeState(state) })
+      body: JSON.stringify({ portfolio: normalized })
     });
-    const text = await res.text();
-    let parsed = {};
-    try {
-      parsed = JSON.parse(text);
-    } catch (_) {}
-    if (!res.ok) {
-      return {
-        ok: false,
-        global: false,
-        message: parsed.error || `Backend save failed (${res.status}). Check your Admin Secret Token.`
-      };
-    }
-    return {
-      ok: true,
-      global: true,
-      message: "Saved globally to backend! Live for all visitors."
-    };
-  }
 
-  function onExternalUpdate(callback) {
-    if (typeof callback !== "function") return;
-    window.addEventListener("storage", (e) => {
-      if (e.key === STORAGE_KEY && e.newValue) {
-        try {
-          callback(normalizeState(JSON.parse(e.newValue)));
-        } catch (_) {}
-      }
-    });
-    if (typeof BroadcastChannel !== "undefined") {
-      try {
-        const ch = new BroadcastChannel(CHANNEL_NAME);
-        ch.onmessage = (event) => {
-          if (event.data && event.data.type === "PORTFOLIO_UPDATED" && event.data.payload) {
-            callback(normalizeState(event.data.payload));
-          }
-        };
-      } catch (_) {}
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      throw new Error(data.error || `HTTP ${res.status}`);
     }
+    return data;
   }
 
   function buildProjectsJsFile(state) {
-    const clean = normalizeState(state);
-    return (
-      "window.DEFAULT_PORTFOLIO = " +
-      JSON.stringify(clean, null, 2) +
-      ";\n"
-    );
+    const normalized = normalizeState(state);
+    return `window.DEFAULT_PORTFOLIO = ${JSON.stringify(normalized, null, 2)};\n`;
   }
 
   window.PortfolioStore = {
-    getDefaults,
+    STORAGE_KEY,
+    DEFAULT_API_URL,
     normalizeState,
     loadLocalState,
     saveLocalState,
     resetLocalState,
     fetchRemoteState,
     saveRemoteState,
-    onExternalUpdate,
     buildProjectsJsFile
   };
 })();
