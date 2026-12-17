@@ -1,6 +1,6 @@
 window.SITE_CONFIG = {
   brandName: "SHADOW",
-  githubUrl: "https://github.com/YOUR_USERNAME",
+  githubUrl: "https://github.com/shadowninja024",
   heroSubtitle:
     "A curated showcase of web applications, bots, and utilities built to be fast, open, and 100% free to use. Preview any app right here or launch it directly."
 };
