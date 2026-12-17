@@ -173,8 +173,7 @@
     return (
       "window.DEFAULT_PORTFOLIO = " +
       JSON.stringify(clean, null, 2) +
-      ";
-"
+      ";\n"
     );
   }
 
