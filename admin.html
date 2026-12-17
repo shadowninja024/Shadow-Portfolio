@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel // SHADOW HUB</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/admin.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name" id="admin-brand">SHADOW</span>
+        <span class="brand-tag">ADMIN</span>
+      </a>
+      <nav class="nav-links" aria-label="Admin Navigation">
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">Preview Live Site ↗</a>
+        <button type="button" id="lock-btn" class="btn-ghost-sm hidden">Lock</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Login Gate -->
+    <section id="auth-gate" class="auth-card">
+      <span class="section-eyebrow">// ADMIN LOGIN</span>
+      <h1 class="auth-title">Edit Site &amp; <span class="crimson-text">Projects</span></h1>
+      <p class="auth-desc">
+        Log in with your Admin PIN (default: <code class="inline-code">1234</code>). Every save updates the frontend immediately.
+      </p>
+      <form id="auth-form" class="auth-form">
+        <label for="pin-input" class="field-label">Admin PIN</label>
+        <input type="password" id="pin-input" class="input-field" placeholder="Enter PIN" required />
+        <p class="error-text hidden" id="auth-error">Incorrect PIN. Try again.</p>
+        <button type="submit" class="btn-primary full-width">Login to Admin Panel</button>
+      </form>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="admin-dashboard" class="hidden">
+      <div class="admin-top">
+        <div>
+          <span class="section-eyebrow">// LIVE EDITOR</span>
+          <h1 class="section-title">Portfolio <span class="crimson-text">Admin Panel</span></h1>
+        </div>
+        <div class="admin-toolbar">
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Frontend ↗</a>
+          <button type="button" id="download-js-btn" class="btn-secondary">Download projects.js</button>
+          <button type="button" id="export-json-btn" class="btn-secondary">Export JSON</button>
+          <label class="btn-secondary file-label">
+            Import JSON
+            <input type="file" id="import-json-input" accept="application/json" class="hidden" />
+          </label>
+          <button type="button" id="reset-btn" class="btn-danger-outline">Reset Defaults</button>
+        </div>
+      </div>
+
+      <div id="toast-banner" class="toast hidden" role="status"></div>
+
+      <!-- 1. Hero, Links & Text Content -->
+      <div class="admin-panel">
+        <h2 class="panel-heading">1. Header, Hero Text &amp; Links</h2>
+        <form id="content-form" class="form-grid">
+          <div class="form-group">
+            <label for="cfg-brand" class="field-label">Brand Name</label>
+            <input type="text" id="cfg-brand" class="input-field" required />
+          </div>
+          <div class="form-group">
+            <label for="cfg-tag" class="field-label">Header Badge Tag</label>
+            <input type="text" id="cfg-tag" class="input-field" />
+          </div>
+          <div class="form-group span-2">
+            <label for="cfg-github" class="field-label">Main GitHub / Profile Link (Header, Hero &amp; About buttons)</label>
+            <input type="url" id="cfg-github" class="input-field" required />
+          </div>
+          <div class="form-group span-2">
+            <label for="cfg-badge" class="field-label">Hero Status Pill Text</label>
+            <input type="text" id="cfg-badge" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-title-1" class="field-label">Hero Title (Before Highlight)</label>
+            <input type="text" id="cfg-title-1" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-highlight" class="field-label">Hero Crimson Highlight Word</label>
+            <input type="text" id="cfg-highlight" class="input-field" />
+          </div>
+          <div class="form-group span-2">
+            <label for="cfg-title-2" class="field-label">Hero Title (After Highlight)</label>
+            <input type="text" id="cfg-title-2" class="input-field" />
+          </div>
+          <div class="form-group span-2">
+            <label for="cfg-subtitle" class="field-label">Hero Subtitle Text</label>
+            <textarea id="cfg-subtitle" class="input-field textarea-field" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="cfg-cta-1" class="field-label">Primary Hero Button Text</label>
+            <input type="text" id="cfg-cta-1" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-cta-2" class="field-label">Secondary Hero Button Text</label>
+            <input type="text" id="cfg-cta-2" class="input-field" />
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-stat1-val" class="field-label">Stat 1 Value (leave blank for auto project count)</label>
+            <input type="text" id="cfg-stat1-val" class="input-field" placeholder="Auto count" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-stat1-lbl" class="field-label">Stat 1 Label</label>
+            <input type="text" id="cfg-stat1-lbl" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-stat2-val" class="field-label">Stat 2 Value</label>
+            <input type="text" id="cfg-stat2-val" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-stat2-lbl" class="field-label">Stat 2 Label</label>
+            <input type="text" id="cfg-stat2-lbl" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-stat3-val" class="field-label">Stat 3 Value</label>
+            <input type="text" id="cfg-stat3-val" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-stat3-lbl" class="field-label">Stat 3 Label</label>
+            <input type="text" id="cfg-stat3-lbl" class="input-field" />
+          </div>
+
+          <div class="form-group span-2">
+            <label for="cfg-about-title-pre" class="field-label">About Section Heading Prefix</label>
+            <input type="text" id="cfg-about-title-pre" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-about-title-hi" class="field-label">About Section Highlight Word</label>
+            <input type="text" id="cfg-about-title-hi" class="input-field" />
+          </div>
+          <div class="form-group">
+            <label for="cfg-about-cta" class="field-label">About Button Text</label>
+            <input type="text" id="cfg-about-cta" class="input-field" />
+          </div>
+          <div class="form-group span-2">
+            <label for="cfg-about-text" class="field-label">About Section Text Content</label>
+            <textarea id="cfg-about-text" class="input-field textarea-field" rows="3"></textarea>
+          </div>
+          <div class="form-group span-2">
+            <label for="cfg-footer" class="field-label">Footer Text Content</label>
+            <input type="text" id="cfg-footer" class="input-field" />
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-pin" class="field-label">Admin Login PIN</label>
+            <input type="text" id="cfg-pin" class="input-field" minlength="4" required />
+          </div>
+          <div class="form-group">
+            <label for="cfg-api-url" class="field-label">Optional Backend Worker URL (for global sync)</label>
+            <input type="url" id="cfg-api-url" class="input-field" placeholder="https://your-worker.workers.dev" />
+          </div>
+          <div class="form-group span-2">
+            <label for="cfg-api-token" class="field-label">Backend Admin Token (only needed if using Backend Worker URL)</label>
+            <input type="password" id="cfg-api-token" class="input-field" placeholder="Optional secret token" />
+          </div>
+
+          <div class="form-group span-2 form-end">
+            <button type="submit" class="btn-primary">Save Text &amp; Links</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- 2. Tech Stack Cards -->
+      <div class="admin-panel">
+        <h2 class="panel-heading">2. Tech Stack Cards</h2>
+        <form id="stack-form" class="form-grid">
+          <input type="hidden" id="stack-edit-id" />
+          <div class="form-group">
+            <label for="stack-title" class="field-label">Card Title *</label>
+            <input type="text" id="stack-title" class="input-field" placeholder="e.g. Frontend" required />
+          </div>
+          <div class="form-group">
+            <label for="stack-desc" class="field-label">Card Text Content *</label>
+            <input type="text" id="stack-desc" class="input-field" placeholder="e.g. HTML5, CSS3, Vanilla JS" required />
+          </div>
+          <div class="form-group span-2 form-end-row">
+            <button type="submit" id="stack-save-btn" class="btn-primary">+ Add Stack Card</button>
+            <button type="button" id="stack-cancel-btn" class="btn-secondary hidden">Cancel</button>
+          </div>
+        </form>
+        <div id="admin-stack-list" class="admin-list mt-16"></div>
+      </div>
+
+      <!-- 3. Projects & App Links -->
+      <div class="admin-panel" id="project-editor-panel">
+        <div class="panel-header-row">
+          <h2 class="panel-heading" id="editor-heading">3. Add / Edit Project &amp; Links</h2>
+          <button type="button" id="cancel-edit-btn" class="btn-secondary hidden">Cancel Edit</button>
+        </div>
+        <form id="project-form" class="form-grid">
+          <input type="hidden" id="proj-edit-id" />
+
+          <div class="form-group">
+            <label for="proj-title" class="field-label">Project / App Title *</label>
+            <input type="text" id="proj-title" class="input-field" required />
+          </div>
+
+          <div class="form-group">
+            <label for="proj-category" class="field-label">Category *</label>
+            <input type="text" id="proj-category" class="input-field" list="cat-list" required />
+            <datalist id="cat-list">
+              <option value="Web App"></option>
+              <option value="Utility"></option>
+              <option value="Bot"></option>
+            </datalist>
+          </div>
+
+          <div class="form-group">
+            <label for="proj-status" class="field-label">Status Label</label>
+            <input type="text" id="proj-status" class="input-field" value="LIVE" />
+          </div>
+
+          <div class="form-group">
+            <label for="proj-tech" class="field-label">Tech Tags (comma separated)</label>
+            <input type="text" id="proj-tech" class="input-field" placeholder="HTML, Python, Vercel" />
+          </div>
+
+          <div class="form-group">
+            <label for="proj-live" class="field-label">Live App / Preview Link *</label>
+            <input type="url" id="proj-live" class="input-field" placeholder="https://..." required />
+          </div>
+
+          <div class="form-group">
+            <label for="proj-repo" class="field-label">Source Code / Repo Link *</label>
+            <input type="url" id="proj-repo" class="input-field" placeholder="https://github.com/..." required />
+          </div>
+
+          <div class="form-group span-2">
+            <label for="proj-desc" class="field-label">Project Description Text *</label>
+            <textarea id="proj-desc" class="input-field textarea-field" rows="3" required></textarea>
+          </div>
+
+          <div class="form-group span-2">
+            <label class="checkbox-label">
+              <input type="checkbox" id="proj-embed" />
+              <span>Enable embedded iframe preview in modal</span>
+            </label>
+          </div>
+
+          <div class="form-group span-2 form-end">
+            <button type="submit" id="save-project-btn" class="btn-primary">+ Add Project</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-panel">
+        <div class="panel-header-row">
+          <h2 class="panel-heading">Saved Projects (<span id="admin-proj-count">0</span>)</h2>
+        </div>
+        <div id="admin-projects-list" class="admin-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/admin.js"></script>
+  <script>
+    (() => {
+      const canvas = document.getElementById("bg-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      let w = 0, h = 0, offset = 0;
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const horizon = h * 0.52;
+        ctx.strokeStyle = "rgba(255, 23, 68, 0.12)";
+        ctx.lineWidth = 1;
+        for (let i = -18; i <= 18; i++) {
+          ctx.beginPath();
+          ctx.moveTo(w * 0.5 + i * 36, horizon);
+          ctx.lineTo(w * 0.5 + i * 165, h);
+          ctx.stroke();
+        }
+        offset = (offset + 0.4) % 40;
+        for (let i = 0; i < 16; i++) {
+          const t = (i * 40 + offset) / 640;
+          const y = horizon + Math.pow(t, 1.85) * (h - horizon);
+          if (y > h) continue;
+          ctx.beginPath();
+          ctx.moveTo(0, y);
+          ctx.lineTo(w, y);
+          ctx.stroke();
+        }
+        requestAnimationFrame(draw);
+      }
+      resize(); draw();
+      window.addEventListener("resize", resize);
+    })();
+  </script>
+</body>
+</html>
