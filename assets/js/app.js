@@ -1,23 +1,10 @@
 (() => {
-  const config = window.SITE_CONFIG || {};
-  const projects = Array.isArray(window.PROJECTS) ? window.PROJECTS : [];
-
-  const brandEl = document.getElementById("site-brand");
-  const footerBrandEl = document.getElementById("footer-brand");
-  const subtitleEl = document.getElementById("hero-subtitle");
-  const yearEl = document.getElementById("current-year");
-  const statProjectsEl = document.getElementById("stat-projects");
-
-  if (brandEl && config.brandName) brandEl.textContent = config.brandName;
-  if (footerBrandEl && config.brandName) footerBrandEl.textContent = config.brandName;
-  if (subtitleEl && config.heroSubtitle) subtitleEl.textContent = config.heroSubtitle;
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-  if (statProjectsEl) statProjectsEl.textContent = projects.length;
-
-  ["nav-github", "hero-github", "about-github"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el && config.githubUrl) el.href = config.githubUrl;
-  });
+  const store = window.PortfolioStore;
+  let state = store ? store.loadLocalState() : {
+    config: (window.DEFAULT_PORTFOLIO && window.DEFAULT_PORTFOLIO.config) || {},
+    stack: (window.DEFAULT_PORTFOLIO && window.DEFAULT_PORTFOLIO.stack) || [],
+    projects: (window.DEFAULT_PORTFOLIO && window.DEFAULT_PORTFOLIO.projects) || []
+  };
 
   let activeCategory = "All";
   let searchQuery = "";
@@ -27,11 +14,10 @@
   const emptyState = document.getElementById("empty-state");
   const searchInput = document.getElementById("search-input");
   const resetBtn = document.getElementById("reset-filters-btn");
-
-  const categories = ["All", ...new Set(projects.map((p) => p.category))];
+  const stackGrid = document.getElementById("stack-grid");
 
   function escapeHtml(str) {
-    return String(str)
+    return String(str ?? "")
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
@@ -39,7 +25,94 @@
       .replace(/'/g, "&#039;");
   }
 
+  function applyTextsAndLinks() {
+    const cfg = state.config || {};
+    const count = (state.projects || []).length;
+
+    const setText = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val !== undefined && val !== null) el.textContent = val;
+    };
+
+    const setHref = (id, val) => {
+      const el = document.getElementById(id);
+      if (el && val) el.href = val;
+    };
+
+    setText("site-brand", cfg.brandName || "SHADOW");
+    setText("site-tag", cfg.brandTag || "HUB");
+    setText("hero-badge", cfg.heroBadge || "FREE & OPEN SOURCE // COMMUNITY HUB");
+
+    const heroTitle = document.getElementById("hero-title");
+    if (heroTitle) {
+      const l1 = escapeHtml(cfg.heroTitleLine1 || "Building");
+      const hi = escapeHtml(cfg.heroHighlight || "Futuristic");
+      const l2 = escapeHtml(cfg.heroTitleLine2 || "Tools For Everyone.");
+      heroTitle.innerHTML = `${l1} <span class="crimson-glow">${hi}</span> ${l2}`;
+    }
+
+    setText("hero-subtitle", cfg.heroSubtitle || "");
+    setText("hero-primary-cta", cfg.primaryCtaText || "Explore Projects");
+
+    const secCta = document.getElementById("hero-secondary-cta");
+    if (secCta) {
+      secCta.textContent = cfg.secondaryCtaText || "View Source on GitHub";
+      if (cfg.githubUrl) secCta.href = cfg.githubUrl;
+    }
+
+    setHref("nav-github", cfg.githubUrl);
+
+    setText("stat-1-value", cfg.stat1Value ? cfg.stat1Value : String(count));
+    setText("stat-1-label", cfg.stat1Label || "Live Apps");
+    setText("stat-2-value", cfg.stat2Value || "100%");
+    setText("stat-2-label", cfg.stat2Label || "Free Access");
+    setText("stat-3-value", cfg.stat3Value || "GitHub");
+    setText("stat-3-label", cfg.stat3Label || "Open Hosted");
+
+    setText("stack-eyebrow", cfg.stackEyebrow || "// ARCHITECTURE");
+    const stackTitle = document.getElementById("stack-title");
+    if (stackTitle) {
+      stackTitle.innerHTML = `${escapeHtml(cfg.stackTitlePrefix || "Powered By")} <span class="crimson-text">${escapeHtml(cfg.stackTitleHighlight || "Zero-Cost")}</span> ${escapeHtml(cfg.stackTitleSuffix || "Tech")}`;
+    }
+
+    setText("about-eyebrow", cfg.aboutEyebrow || "// ABOUT");
+    const aboutTitle = document.getElementById("about-title");
+    if (aboutTitle) {
+      aboutTitle.innerHTML = `${escapeHtml(cfg.aboutTitlePrefix || "Built for the")} <span class="crimson-text">${escapeHtml(cfg.aboutTitleHighlight || "Community")}</span>`;
+    }
+    setText("about-text", cfg.aboutText || "");
+
+    const aboutCta = document.getElementById("about-cta");
+    if (aboutCta) {
+      aboutCta.textContent = cfg.aboutCtaText || "Follow on GitHub";
+      if (cfg.githubUrl) aboutCta.href = cfg.githubUrl;
+    }
+
+    const yr = document.getElementById("current-year");
+    if (yr) yr.textContent = new Date().getFullYear();
+    setText("footer-text", cfg.footerText || "SHADOW. Hosted free on GitHub Pages.");
+  }
+
+  function renderStack() {
+    if (!stackGrid) return;
+    const items = Array.isArray(state.stack) ? state.stack : [];
+    stackGrid.innerHTML = "";
+    items.forEach((item) => {
+      const card = document.createElement("div");
+      card.className = "stack-card";
+      card.innerHTML = `
+        <h3>${escapeHtml(item.title)}</h3>
+        <p>${escapeHtml(item.description)}</p>
+      `;
+      stackGrid.appendChild(card);
+    });
+  }
+
   function renderFilters() {
+    const projects = Array.isArray(state.projects) ? state.projects : [];
+    const categories = ["All", ...new Set(projects.map((p) => p.category).filter(Boolean))];
+    if (!categories.includes(activeCategory)) activeCategory = "All";
+
     filterBar.innerHTML = "";
     categories.forEach((cat) => {
       const btn = document.createElement("button");
@@ -58,15 +131,16 @@
   }
 
   function renderProjects() {
+    const projects = Array.isArray(state.projects) ? state.projects : [];
     const q = searchQuery.trim().toLowerCase();
     const filtered = projects.filter((p) => {
       const matchesCat = activeCategory === "All" || p.category === activeCategory;
       const matchesSearch =
         !q ||
-        p.title.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q) ||
-        p.category.toLowerCase().includes(q) ||
-        (p.tech || []).some((t) => t.toLowerCase().includes(q));
+        (p.title || "").toLowerCase().includes(q) ||
+        (p.description || "").toLowerCase().includes(q) ||
+        (p.category || "").toLowerCase().includes(q) ||
+        (p.tech || []).some((t) => String(t).toLowerCase().includes(q));
       return matchesCat && matchesSearch;
     });
 
@@ -100,6 +174,13 @@
     });
   }
 
+  function renderAll() {
+    applyTextsAndLinks();
+    renderFilters();
+    renderProjects();
+    renderStack();
+  }
+
   searchInput.addEventListener("input", (e) => {
     searchQuery = e.target.value;
     renderProjects();
@@ -113,6 +194,7 @@
     renderProjects();
   });
 
+  // Live Preview Modal
   const modal = document.getElementById("preview-modal");
   const modalClose = document.getElementById("modal-close");
   const modalUrl = document.getElementById("modal-url");
@@ -155,9 +237,25 @@
   modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.classList.contains("hidden")) closeModal(); });
 
-  renderFilters();
-  renderProjects();
+  renderAll();
 
+  // Listen for live updates from Admin tab/window
+  if (store) {
+    store.onExternalUpdate((updated) => {
+      state = updated;
+      renderAll();
+    });
+
+    // If remote backend URL is configured, fetch latest global data
+    store.fetchRemoteState(state).then((remote) => {
+      if (remote) {
+        state = store.saveLocalState(remote, false);
+        renderAll();
+      }
+    }).catch(() => {});
+  }
+
+  // Background Perspective Grid + Floating Crimson Particles
   const canvas = document.getElementById("bg-canvas");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
