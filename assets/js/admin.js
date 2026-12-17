@@ -189,15 +189,15 @@
       const row = document.createElement("div");
       row.className = "admin-item";
       row.innerHTML = `
-        <div class="admin-item-info">
-          <h3 class="admin-item-title">${escapeHtml(item.title)}</h3>
-          <p class="admin-item-url">${escapeHtml(item.description)}</p>
+        <div class="adm-item-body">
+          <h3 class="adm-item-title">${escapeHtml(item.title)}</h3>
+          <p class="adm-item-links">${escapeHtml(item.description)}</p>
         </div>
-        <div class="admin-item-actions">
-          <button type="button" class="action-btn" data-sup="${index}" ${index === 0 ? "disabled" : ""}>↑</button>
-          <button type="button" class="action-btn" data-sdown="${index}" ${index === state.stack.length - 1 ? "disabled" : ""}>↓</button>
-          <button type="button" class="action-btn" data-sedit="${escapeHtml(item.id)}">Edit</button>
-          <button type="button" class="action-btn delete" data-sdel="${escapeHtml(item.id)}">Delete</button>
+        <div class="adm-item-actions">
+          <button type="button" class="adm-icon-btn" data-sup="${index}" ${index === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" class="adm-icon-btn" data-sdown="${index}" ${index === state.stack.length - 1 ? "disabled" : ""}>↓</button>
+          <button type="button" class="adm-icon-btn" data-sedit="${escapeHtml(item.id)}">Edit</button>
+          <button type="button" class="adm-icon-btn danger" data-sdel="${escapeHtml(item.id)}">Delete</button>
         </div>
       `;
 
@@ -302,7 +302,7 @@
     projListEl.innerHTML = "";
 
     if (list.length === 0) {
-      projListEl.innerHTML = `<p class="muted-empty">No projects yet. Add one above.</p>`;
+      projListEl.innerHTML = `<p class="adm-empty">No projects yet. Add one above.</p>`;
       return;
     }
 
@@ -310,20 +310,20 @@
       const row = document.createElement("div");
       row.className = "admin-item";
       row.innerHTML = `
-        <div class="admin-item-info">
-          <div class="admin-item-meta">
+        <div class="adm-item-body">
+          <div class="adm-item-badges">
             <span class="card-category">${escapeHtml(p.category)}</span>
             <span class="card-status">● ${escapeHtml(p.status || "LIVE")}</span>
             ${p.canEmbed ? `<span class="mini-pill">Embed On</span>` : ""}
           </div>
-          <h3 class="admin-item-title">${escapeHtml(p.title)}</h3>
-          <p class="admin-item-url">Live: ${escapeHtml(p.liveUrl)} | Code: ${escapeHtml(p.repoUrl)}</p>
+          <h3 class="adm-item-title">${escapeHtml(p.title)}</h3>
+          <p class="adm-item-links">Live: ${escapeHtml(p.liveUrl)} | Code: ${escapeHtml(p.repoUrl)}</p>
         </div>
-        <div class="admin-item-actions">
-          <button type="button" class="action-btn" data-pup="${index}" ${index === 0 ? "disabled" : ""}>↑</button>
-          <button type="button" class="action-btn" data-pdown="${index}" ${index === list.length - 1 ? "disabled" : ""}>↓</button>
-          <button type="button" class="action-btn" data-pedit="${escapeHtml(p.id)}">Edit</button>
-          <button type="button" class="action-btn delete" data-pdel="${escapeHtml(p.id)}">Delete</button>
+        <div class="adm-item-actions">
+          <button type="button" class="adm-icon-btn" data-pup="${index}" ${index === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" class="adm-icon-btn" data-pdown="${index}" ${index === list.length - 1 ? "disabled" : ""}>↓</button>
+          <button type="button" class="adm-icon-btn" data-pedit="${escapeHtml(p.id)}">Edit</button>
+          <button type="button" class="adm-icon-btn danger" data-pdel="${escapeHtml(p.id)}">Delete</button>
         </div>
       `;
 
