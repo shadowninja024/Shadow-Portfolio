@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SHADOW // Community Tools & Portfolio</title>
+  <meta name="description" content="Futuristic crimson neon developer portfolio and free community web apps hub." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-dot"></span>
+        <span class="brand-name" id="site-brand">SHADOW</span>
+        <span class="brand-tag">HUB</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#projects">Projects</a>
+        <a href="#stack">Tech Stack</a>
+        <a href="#about">About</a>
+        <a href="https://github.com/YOUR_USERNAME" id="nav-github" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
+          GitHub ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero container">
+      <div class="status-pill">
+        <span class="pulse-dot"></span>
+        <span>FREE &amp; OPEN SOURCE // COMMUNITY HUB</span>
+      </div>
+      <h1 class="hero-title">
+        Building <span class="crimson-glow">Futuristic</span> Tools<br />
+        For Everyone.
+      </h1>
+      <p class="hero-subtitle" id="hero-subtitle">
+        A curated showcase of web applications, bots, and utilities built to be fast, open, and 100% free to use. Preview any app right here or launch it directly.
+      </p>
+      <div class="hero-actions">
+        <a href="#projects" class="btn-primary">Explore Projects</a>
+        <a href="https://github.com/YOUR_USERNAME" id="hero-github" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+          View Source on GitHub
+        </a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-card">
+          <span class="stat-value" id="stat-projects">0</span>
+          <span class="stat-label">Live Apps</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">100%</span>
+          <span class="stat-label">Free Access</span>
+        </div>
+        <div class="stat-card">
+          <span class="stat-value">GitHub</span>
+          <span class="stat-label">Open Hosted</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">// CATALOG</span>
+          <h2 class="section-title">Featured <span class="crimson-text">Applications</span></h2>
+        </div>
+        <div class="controls">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="search-input" placeholder="Search apps or tech..." autocomplete="off" />
+          </div>
+        </div>
+      </div>
+
+      <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter projects by category"></div>
+      <div class="projects-grid" id="projects-grid"></div>
+
+      <div class="empty-state hidden" id="empty-state">
+        <p>No projects matched your search. Try clearing your filter.</p>
+        <button class="btn-secondary" id="reset-filters-btn">Reset Filters</button>
+      </div>
+    </section>
+
+    <section id="stack" class="section container">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">// ARCHITECTURE</span>
+          <h2 class="section-title">Powered By <span class="crimson-text">Zero-Cost</span> Tech</h2>
+        </div>
+      </div>
+      <div class="stack-grid">
+        <div class="stack-card">
+          <h3>Frontend</h3>
+          <p>HTML5, Modern CSS3, Vanilla JS, Responsive Glass UI</p>
+        </div>
+        <div class="stack-card">
+          <h3>Backend &amp; Bots</h3>
+          <p>Python, FastAPI, Pyrogram, Serverless APIs</p>
+        </div>
+        <div class="stack-card">
+          <h3>Free Hosting</h3>
+          <p>GitHub Pages, Vercel, Cloudflare Workers, Render</p>
+        </div>
+        <div class="stack-card">
+          <h3>Open Source</h3>
+          <p>100% transparent code hosted directly on GitHub</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section container">
+      <div class="about-card">
+        <div>
+          <span class="section-eyebrow">// ABOUT</span>
+          <h2 class="section-title">Built for the <span class="crimson-text">Community</span></h2>
+          <p class="about-text">
+            I build practical web utilities, automation bots, and dynamic interfaces designed to be fast, lightweight, and completely free. Every project listed here is hosted on free-tier infrastructure with source code available on GitHub.
+          </p>
+        </div>
+        <div class="about-links">
+          <a href="https://github.com/YOUR_USERNAME" id="about-github" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Follow on GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>&copy; <span id="current-year"></span> <span id="footer-brand">SHADOW</span>. Hosted free on GitHub Pages.</p>
+    <a href="#top" class="back-top">Back to top ↑</a>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-window">
+      <div class="modal-chrome">
+        <div class="window-dots" aria-hidden="true">
+          <span class="dot red"></span>
+          <span class="dot amber"></span>
+          <span class="dot green"></span>
+        </div>
+        <div class="modal-url-bar">
+          <span id="modal-url">https://example.com</span>
+        </div>
+        <div class="modal-actions">
+          <a href="#" id="modal-external" target="_blank" rel="noopener noreferrer" class="modal-btn">Open ↗</a>
+          <button id="modal-close" class="modal-btn close" aria-label="Close preview">✕</button>
+        </div>
+      </div>
+      <div class="modal-body">
+        <iframe id="preview-iframe" title="Live Application Preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+        <div class="iframe-fallback hidden" id="iframe-fallback">
+          <div class="fallback-inner">
+            <span class="fallback-badge">EXTERNAL PREVIEW</span>
+            <h3 id="modal-title">Application Title</h3>
+            <p id="fallback-desc">
+              This app disables embedded iframe previews for security, or it runs externally (like a Telegram bot). Click below to launch it directly.
+            </p>
+            <div class="fallback-btns">
+              <a href="#" id="fallback-live" target="_blank" rel="noopener noreferrer" class="btn-primary">Launch Live App ↗</a>
+              <a href="#" id="fallback-repo" target="_blank" rel="noopener noreferrer" class="btn-secondary">View GitHub Repo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/projects.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
