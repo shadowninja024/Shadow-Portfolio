@@ -19,13 +19,14 @@
       <a href="#top" class="brand">
         <span class="brand-dot"></span>
         <span class="brand-name" id="site-brand">SHADOW</span>
-        <span class="brand-tag">HUB</span>
+        <span class="brand-tag" id="site-tag">HUB</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#projects">Projects</a>
         <a href="#stack">Tech Stack</a>
         <a href="#about">About</a>
-        <a href="https://github.com/YOUR_USERNAME" id="nav-github" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
+        <a href="admin.html" class="btn-admin-link">Admin Login</a>
+        <a href="https://github.com/shadowninja024" id="nav-github" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
           GitHub ↗
         </a>
       </nav>
@@ -36,34 +37,31 @@
     <section class="hero container">
       <div class="status-pill">
         <span class="pulse-dot"></span>
-        <span>FREE &amp; OPEN SOURCE // COMMUNITY HUB</span>
+        <span id="hero-badge">FREE &amp; OPEN SOURCE // COMMUNITY HUB</span>
       </div>
-      <h1 class="hero-title">
-        Building <span class="crimson-glow">Futuristic</span> Tools<br />
-        For Everyone.
+      <h1 class="hero-title" id="hero-title">
+        Building <span class="crimson-glow">Futuristic</span> Tools For Everyone.
       </h1>
-      <p class="hero-subtitle" id="hero-subtitle">
-        A curated showcase of web applications, bots, and utilities built to be fast, open, and 100% free to use. Preview any app right here or launch it directly.
-      </p>
+      <p class="hero-subtitle" id="hero-subtitle"></p>
       <div class="hero-actions">
-        <a href="#projects" class="btn-primary">Explore Projects</a>
-        <a href="https://github.com/YOUR_USERNAME" id="hero-github" target="_blank" rel="noopener noreferrer" class="btn-secondary">
+        <a href="#projects" class="btn-primary" id="hero-primary-cta">Explore Projects</a>
+        <a href="https://github.com/shadowninja024" id="hero-secondary-cta" target="_blank" rel="noopener noreferrer" class="btn-secondary">
           View Source on GitHub
         </a>
       </div>
 
       <div class="hero-stats">
         <div class="stat-card">
-          <span class="stat-value" id="stat-projects">0</span>
-          <span class="stat-label">Live Apps</span>
+          <span class="stat-value" id="stat-1-value">0</span>
+          <span class="stat-label" id="stat-1-label">Live Apps</span>
         </div>
         <div class="stat-card">
-          <span class="stat-value">100%</span>
-          <span class="stat-label">Free Access</span>
+          <span class="stat-value" id="stat-2-value">100%</span>
+          <span class="stat-label" id="stat-2-label">Free Access</span>
         </div>
         <div class="stat-card">
-          <span class="stat-value">GitHub</span>
-          <span class="stat-label">Open Hosted</span>
+          <span class="stat-value" id="stat-3-value">GitHub</span>
+          <span class="stat-label" id="stat-3-label">Open Hosted</span>
         </div>
       </div>
     </section>
@@ -90,48 +88,29 @@
 
       <div class="empty-state hidden" id="empty-state">
         <p>No projects matched your search. Try clearing your filter.</p>
-        <button class="btn-secondary" id="reset-filters-btn">Reset Filters</button>
+        <button type="button" class="btn-secondary" id="reset-filters-btn">Reset Filters</button>
       </div>
     </section>
 
     <section id="stack" class="section container">
       <div class="section-header">
         <div>
-          <span class="section-eyebrow">// ARCHITECTURE</span>
-          <h2 class="section-title">Powered By <span class="crimson-text">Zero-Cost</span> Tech</h2>
+          <span class="section-eyebrow" id="stack-eyebrow">// ARCHITECTURE</span>
+          <h2 class="section-title" id="stack-title">Powered By <span class="crimson-text">Zero-Cost</span> Tech</h2>
         </div>
       </div>
-      <div class="stack-grid">
-        <div class="stack-card">
-          <h3>Frontend</h3>
-          <p>HTML5, Modern CSS3, Vanilla JS, Responsive Glass UI</p>
-        </div>
-        <div class="stack-card">
-          <h3>Backend &amp; Bots</h3>
-          <p>Python, FastAPI, Pyrogram, Serverless APIs</p>
-        </div>
-        <div class="stack-card">
-          <h3>Free Hosting</h3>
-          <p>GitHub Pages, Vercel, Cloudflare Workers, Render</p>
-        </div>
-        <div class="stack-card">
-          <h3>Open Source</h3>
-          <p>100% transparent code hosted directly on GitHub</p>
-        </div>
-      </div>
+      <div class="stack-grid" id="stack-grid"></div>
     </section>
 
     <section id="about" class="section container">
       <div class="about-card">
         <div>
-          <span class="section-eyebrow">// ABOUT</span>
-          <h2 class="section-title">Built for the <span class="crimson-text">Community</span></h2>
-          <p class="about-text">
-            I build practical web utilities, automation bots, and dynamic interfaces designed to be fast, lightweight, and completely free. Every project listed here is hosted on free-tier infrastructure with source code available on GitHub.
-          </p>
+          <span class="section-eyebrow" id="about-eyebrow">// ABOUT</span>
+          <h2 class="section-title" id="about-title">Built for the <span class="crimson-text">Community</span></h2>
+          <p class="about-text" id="about-text"></p>
         </div>
         <div class="about-links">
-          <a href="https://github.com/YOUR_USERNAME" id="about-github" target="_blank" rel="noopener noreferrer" class="btn-primary">
+          <a href="https://github.com/shadowninja024" id="about-cta" target="_blank" rel="noopener noreferrer" class="btn-primary">
             Follow on GitHub
           </a>
         </div>
@@ -140,10 +119,14 @@
   </main>
 
   <footer class="footer container">
-    <p>&copy; <span id="current-year"></span> <span id="footer-brand">SHADOW</span>. Hosted free on GitHub Pages.</p>
-    <a href="#top" class="back-top">Back to top ↑</a>
+    <p>&copy; <span id="current-year"></span> <span id="footer-text">SHADOW. Hosted free on GitHub Pages.</span></p>
+    <div class="footer-links">
+      <a href="admin.html" class="back-top">Admin Panel</a>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </div>
   </footer>
 
+  <!-- Interactive Live Preview Modal -->
   <div class="modal-backdrop hidden" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-window">
       <div class="modal-chrome">
@@ -157,7 +140,7 @@
         </div>
         <div class="modal-actions">
           <a href="#" id="modal-external" target="_blank" rel="noopener noreferrer" class="modal-btn">Open ↗</a>
-          <button id="modal-close" class="modal-btn close" aria-label="Close preview">✕</button>
+          <button type="button" id="modal-close" class="modal-btn close" aria-label="Close preview">✕</button>
         </div>
       </div>
       <div class="modal-body">
@@ -166,9 +149,7 @@
           <div class="fallback-inner">
             <span class="fallback-badge">EXTERNAL PREVIEW</span>
             <h3 id="modal-title">Application Title</h3>
-            <p id="fallback-desc">
-              This app disables embedded iframe previews for security, or it runs externally (like a Telegram bot). Click below to launch it directly.
-            </p>
+            <p id="fallback-desc"></p>
             <div class="fallback-btns">
               <a href="#" id="fallback-live" target="_blank" rel="noopener noreferrer" class="btn-primary">Launch Live App ↗</a>
               <a href="#" id="fallback-repo" target="_blank" rel="noopener noreferrer" class="btn-secondary">View GitHub Repo</a>
@@ -180,6 +161,7 @@
   </div>
 
   <script src="assets/js/projects.js"></script>
+  <script src="assets/js/store.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
