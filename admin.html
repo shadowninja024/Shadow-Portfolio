@@ -6,213 +6,267 @@
   <title>Admin Panel // SHADOW HUB</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/admin.css" />
 </head>
-<body>
+<body class="admin-body">
   <canvas id="bg-canvas" aria-hidden="true"></canvas>
   <div class="bg-vignette" aria-hidden="true"></div>
 
-  <header class="navbar">
-    <div class="container nav-inner">
+  <header class="admin-header">
+    <div class="container admin-nav-inner">
       <a href="index.html" class="brand">
         <span class="brand-dot"></span>
         <span class="brand-name" id="admin-brand">SHADOW</span>
         <span class="brand-tag">ADMIN</span>
       </a>
-      <nav class="nav-links" aria-label="Admin Navigation">
-        <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">Preview Live Site ↗</a>
-        <button type="button" id="lock-btn" class="btn-ghost-sm hidden">Lock</button>
-      </nav>
+      <div class="admin-nav-actions">
+        <a href="index.html" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn-sm adm-btn-secondary">
+          Live Site ↗
+        </a>
+        <button type="button" id="lock-btn" class="adm-btn adm-btn-sm adm-btn-ghost hidden">
+          Lock
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container admin-main">
+  <main class="container adm-main">
     <!-- Login Gate -->
-    <section id="auth-gate" class="auth-card">
-      <span class="section-eyebrow">// ADMIN LOGIN</span>
-      <h1 class="auth-title">Edit Site &amp; <span class="crimson-text">Projects</span></h1>
-      <p class="auth-desc">
-        Log in with your Admin PIN (default: <code class="inline-code">1234</code>). Every save updates the frontend immediately.
-      </p>
-      <form id="auth-form" class="auth-form">
-        <label for="pin-input" class="field-label">Admin PIN</label>
-        <input type="password" id="pin-input" class="input-field" placeholder="Enter PIN" required />
-        <p class="error-text hidden" id="auth-error">Incorrect PIN. Try again.</p>
-        <button type="submit" class="btn-primary full-width">Login to Admin Panel</button>
-      </form>
+    <section id="auth-gate" class="adm-auth-wrap">
+      <div class="adm-auth-card">
+        <span class="adm-eyebrow">// ADMIN ACCESS</span>
+        <h1 class="adm-auth-title">Portfolio <span class="crimson-text">Control</span></h1>
+        <p class="adm-auth-desc">
+          Sign in with your PIN (default: <code class="adm-code">1234</code>) to edit copy, links, stack cards, and projects.
+        </p>
+        <form id="auth-form" class="adm-auth-form">
+          <div class="adm-field">
+            <label for="pin-input" class="adm-label">Admin PIN</label>
+            <input type="password" id="pin-input" class="adm-input" placeholder="Enter 4+ digit PIN" required />
+          </div>
+          <p class="adm-error hidden" id="auth-error">Incorrect PIN. Please try again.</p>
+          <button type="submit" class="adm-btn adm-btn-lg adm-btn-primary w-full">
+            Unlock Admin Panel
+          </button>
+        </form>
+      </div>
     </section>
 
     <!-- Admin Dashboard -->
     <section id="admin-dashboard" class="hidden">
-      <div class="admin-top">
+      <div class="adm-top-bar">
         <div>
-          <span class="section-eyebrow">// LIVE EDITOR</span>
-          <h1 class="section-title">Portfolio <span class="crimson-text">Admin Panel</span></h1>
+          <span class="adm-eyebrow">// CONTENT &amp; PROJECT MANAGER</span>
+          <h1 class="adm-page-title">Admin <span class="crimson-text">Studio</span></h1>
         </div>
-        <div class="admin-toolbar">
-          <a href="index.html" target="_blank" rel="noopener noreferrer" class="btn-primary">Open Frontend ↗</a>
-          <button type="button" id="download-js-btn" class="btn-secondary">Download projects.js</button>
-          <button type="button" id="export-json-btn" class="btn-secondary">Export JSON</button>
-          <label class="btn-secondary file-label">
+        <div class="adm-toolbar">
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="adm-btn adm-btn-md adm-btn-primary">
+            View Frontend ↗
+          </a>
+          <button type="button" id="download-js-btn" class="adm-btn adm-btn-md adm-btn-secondary">
+            Download projects.js
+          </button>
+          <button type="button" id="export-json-btn" class="adm-btn adm-btn-md adm-btn-secondary">
+            Export JSON
+          </button>
+          <label class="adm-btn adm-btn-md adm-btn-secondary">
             Import JSON
             <input type="file" id="import-json-input" accept="application/json" class="hidden" />
           </label>
-          <button type="button" id="reset-btn" class="btn-danger-outline">Reset Defaults</button>
+          <button type="button" id="reset-btn" class="adm-btn adm-btn-md adm-btn-danger">
+            Reset
+          </button>
         </div>
       </div>
 
-      <div id="toast-banner" class="toast hidden" role="status"></div>
+      <!-- Quick Jump Bar -->
+      <nav class="adm-tabs" aria-label="Editor Sections">
+        <a href="#sec-content" class="adm-tab active">1. Text &amp; Links</a>
+        <a href="#sec-stack" class="adm-tab">2. Tech Stack</a>
+        <a href="#project-editor-panel" class="adm-tab">3. Projects</a>
+        <a href="#sec-saved-projects" class="adm-tab">Saved List (<span id="admin-proj-count">0</span>)</a>
+      </nav>
+
+      <div id="toast-banner" class="adm-toast hidden" role="status"></div>
 
       <!-- 1. Hero, Links & Text Content -->
-      <div class="admin-panel">
-        <h2 class="panel-heading">1. Header, Hero Text &amp; Links</h2>
-        <form id="content-form" class="form-grid">
-          <div class="form-group">
-            <label for="cfg-brand" class="field-label">Brand Name</label>
-            <input type="text" id="cfg-brand" class="input-field" required />
+      <section class="adm-card" id="sec-content">
+        <div class="adm-card-head">
+          <h2 class="adm-card-title">1. Header, Hero Text &amp; Links</h2>
+        </div>
+        <form id="content-form" class="adm-grid">
+          <div class="adm-field">
+            <label for="cfg-brand" class="adm-label">Brand Name</label>
+            <input type="text" id="cfg-brand" class="adm-input" required />
           </div>
-          <div class="form-group">
-            <label for="cfg-tag" class="field-label">Header Badge Tag</label>
-            <input type="text" id="cfg-tag" class="input-field" />
-          </div>
-          <div class="form-group span-2">
-            <label for="cfg-github" class="field-label">Main GitHub / Profile Link (Header, Hero &amp; About buttons)</label>
-            <input type="url" id="cfg-github" class="input-field" required />
-          </div>
-          <div class="form-group span-2">
-            <label for="cfg-badge" class="field-label">Hero Status Pill Text</label>
-            <input type="text" id="cfg-badge" class="input-field" />
-          </div>
-          <div class="form-group">
-            <label for="cfg-title-1" class="field-label">Hero Title (Before Highlight)</label>
-            <input type="text" id="cfg-title-1" class="input-field" />
-          </div>
-          <div class="form-group">
-            <label for="cfg-highlight" class="field-label">Hero Crimson Highlight Word</label>
-            <input type="text" id="cfg-highlight" class="input-field" />
-          </div>
-          <div class="form-group span-2">
-            <label for="cfg-title-2" class="field-label">Hero Title (After Highlight)</label>
-            <input type="text" id="cfg-title-2" class="input-field" />
-          </div>
-          <div class="form-group span-2">
-            <label for="cfg-subtitle" class="field-label">Hero Subtitle Text</label>
-            <textarea id="cfg-subtitle" class="input-field textarea-field" rows="2"></textarea>
-          </div>
-          <div class="form-group">
-            <label for="cfg-cta-1" class="field-label">Primary Hero Button Text</label>
-            <input type="text" id="cfg-cta-1" class="input-field" />
-          </div>
-          <div class="form-group">
-            <label for="cfg-cta-2" class="field-label">Secondary Hero Button Text</label>
-            <input type="text" id="cfg-cta-2" class="input-field" />
+          <div class="adm-field">
+            <label for="cfg-tag" class="adm-label">Header Badge Tag</label>
+            <input type="text" id="cfg-tag" class="adm-input" />
           </div>
 
-          <div class="form-group">
-            <label for="cfg-stat1-val" class="field-label">Stat 1 Value (leave blank for auto project count)</label>
-            <input type="text" id="cfg-stat1-val" class="input-field" placeholder="Auto count" />
-          </div>
-          <div class="form-group">
-            <label for="cfg-stat1-lbl" class="field-label">Stat 1 Label</label>
-            <input type="text" id="cfg-stat1-lbl" class="input-field" />
-          </div>
-          <div class="form-group">
-            <label for="cfg-stat2-val" class="field-label">Stat 2 Value</label>
-            <input type="text" id="cfg-stat2-val" class="input-field" />
-          </div>
-          <div class="form-group">
-            <label for="cfg-stat2-lbl" class="field-label">Stat 2 Label</label>
-            <input type="text" id="cfg-stat2-lbl" class="input-field" />
-          </div>
-          <div class="form-group">
-            <label for="cfg-stat3-val" class="field-label">Stat 3 Value</label>
-            <input type="text" id="cfg-stat3-val" class="input-field" />
-          </div>
-          <div class="form-group">
-            <label for="cfg-stat3-lbl" class="field-label">Stat 3 Label</label>
-            <input type="text" id="cfg-stat3-lbl" class="input-field" />
+          <div class="adm-field adm-span-2">
+            <label for="cfg-github" class="adm-label">Main GitHub / Profile URL</label>
+            <span class="adm-hint">Used by the top-right button, hero source button, and about button.</span>
+            <input type="url" id="cfg-github" class="adm-input" required />
           </div>
 
-          <div class="form-group span-2">
-            <label for="cfg-about-title-pre" class="field-label">About Section Heading Prefix</label>
-            <input type="text" id="cfg-about-title-pre" class="input-field" />
-          </div>
-          <div class="form-group">
-            <label for="cfg-about-title-hi" class="field-label">About Section Highlight Word</label>
-            <input type="text" id="cfg-about-title-hi" class="input-field" />
-          </div>
-          <div class="form-group">
-            <label for="cfg-about-cta" class="field-label">About Button Text</label>
-            <input type="text" id="cfg-about-cta" class="input-field" />
-          </div>
-          <div class="form-group span-2">
-            <label for="cfg-about-text" class="field-label">About Section Text Content</label>
-            <textarea id="cfg-about-text" class="input-field textarea-field" rows="3"></textarea>
-          </div>
-          <div class="form-group span-2">
-            <label for="cfg-footer" class="field-label">Footer Text Content</label>
-            <input type="text" id="cfg-footer" class="input-field" />
+          <div class="adm-field adm-span-2">
+            <label for="cfg-badge" class="adm-label">Hero Status Pill Text</label>
+            <input type="text" id="cfg-badge" class="adm-input" />
           </div>
 
-          <div class="form-group">
-            <label for="cfg-pin" class="field-label">Admin Login PIN</label>
-            <input type="text" id="cfg-pin" class="input-field" minlength="4" required />
+          <div class="adm-field">
+            <label for="cfg-title-1" class="adm-label">Hero Title (Prefix)</label>
+            <input type="text" id="cfg-title-1" class="adm-input" />
           </div>
-          <div class="form-group">
-            <label for="cfg-api-url" class="field-label">Optional Backend Worker URL (for global sync)</label>
-            <input type="url" id="cfg-api-url" class="input-field" placeholder="https://your-worker.workers.dev" />
-          </div>
-          <div class="form-group span-2">
-            <label for="cfg-api-token" class="field-label">Backend Admin Token (only needed if using Backend Worker URL)</label>
-            <input type="password" id="cfg-api-token" class="input-field" placeholder="Optional secret token" />
+          <div class="adm-field">
+            <label for="cfg-highlight" class="adm-label">Hero Highlight Word</label>
+            <input type="text" id="cfg-highlight" class="adm-input" />
           </div>
 
-          <div class="form-group span-2 form-end">
-            <button type="submit" class="btn-primary">Save Text &amp; Links</button>
+          <div class="adm-field adm-span-2">
+            <label for="cfg-title-2" class="adm-label">Hero Title (Suffix)</label>
+            <input type="text" id="cfg-title-2" class="adm-input" />
+          </div>
+
+          <div class="adm-field adm-span-2">
+            <label for="cfg-subtitle" class="adm-label">Hero Subtitle</label>
+            <textarea id="cfg-subtitle" class="adm-textarea" rows="2"></textarea>
+          </div>
+
+          <div class="adm-field">
+            <label for="cfg-cta-1" class="adm-label">Primary Button Label</label>
+            <input type="text" id="cfg-cta-1" class="adm-input" />
+          </div>
+          <div class="adm-field">
+            <label for="cfg-cta-2" class="adm-label">Secondary Button Label</label>
+            <input type="text" id="cfg-cta-2" class="adm-input" />
+          </div>
+
+          <div class="adm-field">
+            <label for="cfg-stat1-val" class="adm-label">Stat 1 Value</label>
+            <span class="adm-hint">Leave blank to show automatic project count.</span>
+            <input type="text" id="cfg-stat1-val" class="adm-input" placeholder="Auto count" />
+          </div>
+          <div class="adm-field">
+            <label for="cfg-stat1-lbl" class="adm-label">Stat 1 Label</label>
+            <input type="text" id="cfg-stat1-lbl" class="adm-input" />
+          </div>
+
+          <div class="adm-field">
+            <label for="cfg-stat2-val" class="adm-label">Stat 2 Value</label>
+            <input type="text" id="cfg-stat2-val" class="adm-input" />
+          </div>
+          <div class="adm-field">
+            <label for="cfg-stat2-lbl" class="adm-label">Stat 2 Label</label>
+            <input type="text" id="cfg-stat2-lbl" class="adm-input" />
+          </div>
+
+          <div class="adm-field">
+            <label for="cfg-stat3-val" class="adm-label">Stat 3 Value</label>
+            <input type="text" id="cfg-stat3-val" class="adm-input" />
+          </div>
+          <div class="adm-field">
+            <label for="cfg-stat3-lbl" class="adm-label">Stat 3 Label</label>
+            <input type="text" id="cfg-stat3-lbl" class="adm-input" />
+          </div>
+
+          <div class="adm-field">
+            <label for="cfg-about-title-pre" class="adm-label">About Heading Prefix</label>
+            <input type="text" id="cfg-about-title-pre" class="adm-input" />
+          </div>
+          <div class="adm-field">
+            <label for="cfg-about-title-hi" class="adm-label">About Highlight Word</label>
+            <input type="text" id="cfg-about-title-hi" class="adm-input" />
+          </div>
+
+          <div class="adm-field adm-span-2">
+            <label for="cfg-about-cta" class="adm-label">About Button Label</label>
+            <input type="text" id="cfg-about-cta" class="adm-input" />
+          </div>
+
+          <div class="adm-field adm-span-2">
+            <label for="cfg-about-text" class="adm-label">About Section Body Text</label>
+            <textarea id="cfg-about-text" class="adm-textarea" rows="3"></textarea>
+          </div>
+
+          <div class="adm-field adm-span-2">
+            <label for="cfg-footer" class="adm-label">Footer Text</label>
+            <input type="text" id="cfg-footer" class="adm-input" />
+          </div>
+
+          <div class="adm-field">
+            <label for="cfg-pin" class="adm-label">Admin Login PIN</label>
+            <input type="text" id="cfg-pin" class="adm-input" minlength="4" required />
+          </div>
+          <div class="adm-field">
+            <label for="cfg-api-url" class="adm-label">Backend Worker URL (Optional)</label>
+            <input type="url" id="cfg-api-url" class="adm-input" placeholder="https://your-worker.workers.dev" />
+          </div>
+
+          <div class="adm-field adm-span-2">
+            <label for="cfg-api-token" class="adm-label">Backend Admin Token (Optional)</label>
+            <span class="adm-hint">Only required when saving to a remote Worker backend.</span>
+            <input type="password" id="cfg-api-token" class="adm-input" placeholder="Optional secret token" />
+          </div>
+
+          <div class="adm-form-actions adm-span-2">
+            <button type="submit" class="adm-btn adm-btn-md adm-btn-primary">
+              Save Text &amp; Links
+            </button>
           </div>
         </form>
-      </div>
+      </section>
 
       <!-- 2. Tech Stack Cards -->
-      <div class="admin-panel">
-        <h2 class="panel-heading">2. Tech Stack Cards</h2>
-        <form id="stack-form" class="form-grid">
+      <section class="adm-card" id="sec-stack">
+        <div class="adm-card-head">
+          <h2 class="adm-card-title">2. Tech Stack Cards</h2>
+        </div>
+        <form id="stack-form" class="adm-grid">
           <input type="hidden" id="stack-edit-id" />
-          <div class="form-group">
-            <label for="stack-title" class="field-label">Card Title *</label>
-            <input type="text" id="stack-title" class="input-field" placeholder="e.g. Frontend" required />
+          <div class="adm-field">
+            <label for="stack-title" class="adm-label">Card Title *</label>
+            <input type="text" id="stack-title" class="adm-input" placeholder="e.g. Frontend" required />
           </div>
-          <div class="form-group">
-            <label for="stack-desc" class="field-label">Card Text Content *</label>
-            <input type="text" id="stack-desc" class="input-field" placeholder="e.g. HTML5, CSS3, Vanilla JS" required />
+          <div class="adm-field">
+            <label for="stack-desc" class="adm-label">Card Description *</label>
+            <input type="text" id="stack-desc" class="adm-input" placeholder="e.g. HTML5, CSS3, Vanilla JS" required />
           </div>
-          <div class="form-group span-2 form-end-row">
-            <button type="submit" id="stack-save-btn" class="btn-primary">+ Add Stack Card</button>
-            <button type="button" id="stack-cancel-btn" class="btn-secondary hidden">Cancel</button>
+          <div class="adm-form-actions adm-span-2">
+            <button type="submit" id="stack-save-btn" class="adm-btn adm-btn-md adm-btn-primary">
+              + Add Stack Card
+            </button>
+            <button type="button" id="stack-cancel-btn" class="adm-btn adm-btn-md adm-btn-secondary hidden">
+              Cancel
+            </button>
           </div>
         </form>
-        <div id="admin-stack-list" class="admin-list mt-16"></div>
-      </div>
+        <h3 class="adm-sub-heading">Active Stack Cards</h3>
+        <div id="admin-stack-list" class="adm-list"></div>
+      </section>
 
       <!-- 3. Projects & App Links -->
-      <div class="admin-panel" id="project-editor-panel">
-        <div class="panel-header-row">
-          <h2 class="panel-heading" id="editor-heading">3. Add / Edit Project &amp; Links</h2>
-          <button type="button" id="cancel-edit-btn" class="btn-secondary hidden">Cancel Edit</button>
+      <section class="adm-card" id="project-editor-panel">
+        <div class="adm-card-head">
+          <h2 class="adm-card-title" id="editor-heading">3. Add / Edit Project</h2>
+          <button type="button" id="cancel-edit-btn" class="adm-btn adm-btn-sm adm-btn-secondary hidden">
+            Cancel Edit
+          </button>
         </div>
-        <form id="project-form" class="form-grid">
+        <form id="project-form" class="adm-grid">
           <input type="hidden" id="proj-edit-id" />
 
-          <div class="form-group">
-            <label for="proj-title" class="field-label">Project / App Title *</label>
-            <input type="text" id="proj-title" class="input-field" required />
+          <div class="adm-field">
+            <label for="proj-title" class="adm-label">Project Title *</label>
+            <input type="text" id="proj-title" class="adm-input" required />
           </div>
 
-          <div class="form-group">
-            <label for="proj-category" class="field-label">Category *</label>
-            <input type="text" id="proj-category" class="input-field" list="cat-list" required />
+          <div class="adm-field">
+            <label for="proj-category" class="adm-label">Category *</label>
+            <input type="text" id="proj-category" class="adm-input" list="cat-list" required />
             <datalist id="cat-list">
               <option value="Web App"></option>
               <option value="Utility"></option>
@@ -220,50 +274,53 @@
             </datalist>
           </div>
 
-          <div class="form-group">
-            <label for="proj-status" class="field-label">Status Label</label>
-            <input type="text" id="proj-status" class="input-field" value="LIVE" />
+          <div class="adm-field">
+            <label for="proj-status" class="adm-label">Status Badge</label>
+            <input type="text" id="proj-status" class="adm-input" value="LIVE" />
           </div>
 
-          <div class="form-group">
-            <label for="proj-tech" class="field-label">Tech Tags (comma separated)</label>
-            <input type="text" id="proj-tech" class="input-field" placeholder="HTML, Python, Vercel" />
+          <div class="adm-field">
+            <label for="proj-tech" class="adm-label">Tech Tags</label>
+            <span class="adm-hint">Separate tags with commas (e.g. HTML, Python, Vercel).</span>
+            <input type="text" id="proj-tech" class="adm-input" placeholder="HTML, Python, Vercel" />
           </div>
 
-          <div class="form-group">
-            <label for="proj-live" class="field-label">Live App / Preview Link *</label>
-            <input type="url" id="proj-live" class="input-field" placeholder="https://..." required />
+          <div class="adm-field">
+            <label for="proj-live" class="adm-label">Live App URL *</label>
+            <input type="url" id="proj-live" class="adm-input" placeholder="https://..." required />
           </div>
 
-          <div class="form-group">
-            <label for="proj-repo" class="field-label">Source Code / Repo Link *</label>
-            <input type="url" id="proj-repo" class="input-field" placeholder="https://github.com/..." required />
+          <div class="adm-field">
+            <label for="proj-repo" class="adm-label">Repository / Source URL *</label>
+            <input type="url" id="proj-repo" class="adm-input" placeholder="https://github.com/..." required />
           </div>
 
-          <div class="form-group span-2">
-            <label for="proj-desc" class="field-label">Project Description Text *</label>
-            <textarea id="proj-desc" class="input-field textarea-field" rows="3" required></textarea>
+          <div class="adm-field adm-span-2">
+            <label for="proj-desc" class="adm-label">Description *</label>
+            <textarea id="proj-desc" class="adm-textarea" rows="3" required></textarea>
           </div>
 
-          <div class="form-group span-2">
-            <label class="checkbox-label">
+          <div class="adm-field adm-span-2">
+            <label class="adm-checkbox">
               <input type="checkbox" id="proj-embed" />
-              <span>Enable embedded iframe preview in modal</span>
+              <span>Allow embedded iframe preview inside the modal</span>
             </label>
           </div>
 
-          <div class="form-group span-2 form-end">
-            <button type="submit" id="save-project-btn" class="btn-primary">+ Add Project</button>
+          <div class="adm-form-actions adm-span-2">
+            <button type="submit" id="save-project-btn" class="adm-btn adm-btn-md adm-btn-primary">
+              + Add Project
+            </button>
           </div>
         </form>
-      </div>
+      </section>
 
-      <div class="admin-panel">
-        <div class="panel-header-row">
-          <h2 class="panel-heading">Saved Projects (<span id="admin-proj-count">0</span>)</h2>
+      <section class="adm-card" id="sec-saved-projects">
+        <div class="adm-card-head">
+          <h2 class="adm-card-title">Saved Projects</h2>
         </div>
-        <div id="admin-projects-list" class="admin-list"></div>
-      </div>
+        <div id="admin-projects-list" class="adm-list"></div>
+      </section>
     </section>
   </main>
 
