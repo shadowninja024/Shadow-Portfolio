@@ -1,167 +1,95 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SHADOW // Community Tools & Portfolio</title>
-  <meta name="description" content="Futuristic crimson neon developer portfolio and free community web apps hub." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-</head>
-<body>
-  <canvas id="bg-canvas" aria-hidden="true"></canvas>
-  <div class="bg-vignette" aria-hidden="true"></div>
-
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-dot"></span>
-        <span class="brand-name" id="site-brand">SHADOW</span>
-        <span class="brand-tag" id="site-tag">HUB</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="#projects">Projects</a>
-        <a href="#stack">Tech Stack</a>
-        <a href="#about">About</a>
-        <a href="admin.html" class="btn-admin-link">Admin Login</a>
-        <a href="https://github.com/shadowninja024" id="nav-github" target="_blank" rel="noopener noreferrer" class="btn-outline-sm">
-          GitHub ↗
-        </a>
-      </nav>
-    </div>
-  </header>
-
-  <main id="top">
-    <section class="hero container">
-      <div class="status-pill">
-        <span class="pulse-dot"></span>
-        <span id="hero-badge">FREE &amp; OPEN SOURCE // COMMUNITY HUB</span>
-      </div>
-      <h1 class="hero-title" id="hero-title">
-        Building <span class="crimson-glow">Futuristic</span> Tools For Everyone.
-      </h1>
-      <p class="hero-subtitle" id="hero-subtitle"></p>
-      <div class="hero-actions">
-        <a href="#projects" class="btn-primary" id="hero-primary-cta">Explore Projects</a>
-        <a href="https://github.com/shadowninja024" id="hero-secondary-cta" target="_blank" rel="noopener noreferrer" class="btn-secondary">
-          View Source on GitHub
-        </a>
-      </div>
-
-      <div class="hero-stats">
-        <div class="stat-card">
-          <span class="stat-value" id="stat-1-value">0</span>
-          <span class="stat-label" id="stat-1-label">Live Apps</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value" id="stat-2-value">100%</span>
-          <span class="stat-label" id="stat-2-label">Free Access</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-value" id="stat-3-value">GitHub</span>
-          <span class="stat-label" id="stat-3-label">Open Hosted</span>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="section container">
-      <div class="section-header">
-        <div>
-          <span class="section-eyebrow">// CATALOG</span>
-          <h2 class="section-title">Featured <span class="crimson-text">Applications</span></h2>
-        </div>
-        <div class="controls">
-          <div class="search-wrap">
-            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input type="text" id="search-input" placeholder="Search apps or tech..." autocomplete="off" />
-          </div>
-        </div>
-      </div>
-
-      <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Filter projects by category"></div>
-      <div class="projects-grid" id="projects-grid"></div>
-
-      <div class="empty-state hidden" id="empty-state">
-        <p>No projects matched your search. Try clearing your filter.</p>
-        <button type="button" class="btn-secondary" id="reset-filters-btn">Reset Filters</button>
-      </div>
-    </section>
-
-    <section id="stack" class="section container">
-      <div class="section-header">
-        <div>
-          <span class="section-eyebrow" id="stack-eyebrow">// ARCHITECTURE</span>
-          <h2 class="section-title" id="stack-title">Powered By <span class="crimson-text">Zero-Cost</span> Tech</h2>
-        </div>
-      </div>
-      <div class="stack-grid" id="stack-grid"></div>
-    </section>
-
-    <section id="about" class="section container">
-      <div class="about-card">
-        <div>
-          <span class="section-eyebrow" id="about-eyebrow">// ABOUT</span>
-          <h2 class="section-title" id="about-title">Built for the <span class="crimson-text">Community</span></h2>
-          <p class="about-text" id="about-text"></p>
-        </div>
-        <div class="about-links">
-          <a href="https://github.com/shadowninja024" id="about-cta" target="_blank" rel="noopener noreferrer" class="btn-primary">
-            Follow on GitHub
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer container">
-    <p>&copy; <span id="current-year"></span> <span id="footer-text">SHADOW. Hosted free on GitHub Pages.</span></p>
-    <div class="footer-links">
-      <a href="admin.html" class="back-top">Admin Panel</a>
-      <a href="#top" class="back-top">Back to top ↑</a>
-    </div>
-  </footer>
-
-  <!-- Interactive Live Preview Modal -->
-  <div class="modal-backdrop hidden" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-window">
-      <div class="modal-chrome">
-        <div class="window-dots" aria-hidden="true">
-          <span class="dot red"></span>
-          <span class="dot amber"></span>
-          <span class="dot green"></span>
-        </div>
-        <div class="modal-url-bar">
-          <span id="modal-url">https://example.com</span>
-        </div>
-        <div class="modal-actions">
-          <a href="#" id="modal-external" target="_blank" rel="noopener noreferrer" class="modal-btn">Open ↗</a>
-          <button type="button" id="modal-close" class="modal-btn close" aria-label="Close preview">✕</button>
-        </div>
-      </div>
-      <div class="modal-body">
-        <iframe id="preview-iframe" title="Live Application Preview" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
-        <div class="iframe-fallback hidden" id="iframe-fallback">
-          <div class="fallback-inner">
-            <span class="fallback-badge">EXTERNAL PREVIEW</span>
-            <h3 id="modal-title">Application Title</h3>
-            <p id="fallback-desc"></p>
-            <div class="fallback-btns">
-              <a href="#" id="fallback-live" target="_blank" rel="noopener noreferrer" class="btn-primary">Launch Live App ↗</a>
-              <a href="#" id="fallback-repo" target="_blank" rel="noopener noreferrer" class="btn-secondary">View GitHub Repo</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script src="assets/js/projects.js"></script>
-  <script src="assets/js/store.js"></script>
-  <script src="assets/js/app.js"></script>
-</body>
-</html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHADOW // Sagar's Tools & Portfolio</title>
+<meta name="description" content="All of Sagar's (shadowninja024) projects in one place — free downloaders, PDF tools, AI music, file sharing, bots and more.">
+<style>
+:root{--bg:#0a0e18;--card:#121829;--line:#232c47;--txt:#eef1f8;--mut:#9aa6c2;--acc:#7c5cff;--acc2:#00c2ff;--ok:#2ee6a8;--warn:#ffb84d;--priv:#ff7a9c}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a1e5c55,transparent),radial-gradient(700px 400px at 0% 0%,#003a5c44,transparent),var(--bg);color:var(--txt)}
+.wrap{max-width:1080px;margin:auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.brand{font-weight:800;letter-spacing:2px}.brand b{background:linear-gradient(90deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.badge{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--mut)}
+h1{font-size:clamp(28px,6vw,46px);margin:34px 0 8px;line-height:1.1}
+.sub{color:var(--mut);max-width:640px;line-height:1.55}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px}.stat b{font-size:20px;display:block}.stat span{color:var(--mut);font-size:12px}
+input[type=search]{width:100%;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:16px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 6px}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--mut);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:14px}
+.chip.on{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border-color:transparent;font-weight:700}
+h2{margin:34px 0 4px;font-size:22px}.hint{color:var(--mut);margin:0 0 14px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:18px}.card p{margin:0;color:var(--mut);line-height:1.5;font-size:14px;flex:1}
+.who{font-size:12px;color:var(--acc2)}
+.pill{align-self:flex-start;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px}
+.live{background:#0d3a2c;color:var(--ok)}.private{background:#3a1626;color:var(--priv)}.wip{background:#3a2c10;color:var(--warn)}.arch{background:#1c2440;color:var(--mut)}
+.row{display:flex;gap:8px;margin-top:6px}
+.btn{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:12px;font-weight:700;font-size:14px}
+.open{background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff}
+.gh{border:1px solid var(--line);color:var(--txt)}
+.note{font-size:13px;color:var(--mut);border:1px dashed var(--line);border-radius:12px;padding:10px;text-align:center}
+details{margin-top:44px;color:var(--mut);font-size:14px;line-height:1.7}
+footer{margin-top:30px;color:var(--mut);font-size:13px;text-align:center}
+a{color:var(--acc2)}
+</style></head><body><div class="wrap" id="top">
+<header><div class="brand">SHADOW <b>HUB</b></div><span class="badge">v2.0.0</span></header>
+<h1>Hi, I'm Sagar 👋<br>I build free tools anyone can use.</h1>
+<p class="sub">Everything I've made, in one place — video &amp; music downloaders, PDF tools, AI song maker, file sharing, Telegram bots and more. Tap <b>Open</b> to use a tool right now, no install needed. Projects marked <b>Private</b> are personal — ask me if you want access.</p>
+<div class="stats">
+<div class="stat"><b id="nLive">–</b><span>Live tools to use</span></div>
+<div class="stat"><b id="nAll">–</b><span>Projects total</span></div>
+<div class="stat"><b>100% free</b><span>No sign-up for public tools</span></div>
+</div>
+<input type="search" id="q" placeholder="🔎 Search tools… (e.g. pdf, youtube, mp3)">
+<div class="filters" id="filters"></div>
+<div id="sections"></div>
+<details><summary>Changelog</summary>
+<ul>
+<li><strong>v2.0.0 — 2026-12-28:</strong> Full rebuild. All projects gathered in one organised page with search, categories, plain-English descriptions and Live / Private / In-progress badges.</li>
+<li><strong>v1.x — 2026-12:</strong> Original SHADOW HUB portfolio.</li>
+</ul></details>
+<footer>Made by Sagar (<a href="https://github.com/shadowninja024">github.com/shadowninja024</a>) · Only download content you have the right to use.</footer>
+</div>
+<script>
+const P=[
+ // cat, name, desc, who, status, open, github
+ ["Downloaders","ShadowDL","Paste a YouTube, Instagram, TikTok or other video link and download it as MP4 (up to 4K) or MP3. Qualities appear in seconds, no sign-up.","For anyone who wants a video or song file","live","https://shadow-dl.vercel.app","https://github.com/shadowninja024/shadow-dl"],
+ ["Downloaders","Shadow URL Uploader","Give it a file link and it uploads the file for you to Telegram / cloud storage — handy for big files on slow connections.","For saving big files from a link","live","https://shadow-url-eight.vercel.app","https://github.com/shadowninja024/Shadow-url"],
+ ["PDF & Documents","Free PDF Studio","Edit PDF text right in your browser (matching the original font), merge, split, compress, convert and fill documents. Files never leave your device.","For students, office work, forms","live","https://pdf-editor.shadowninja.workers.dev","https://github.com/shadowninja024/pdf-editor"],
+ ["PDF & Documents","Synth CV Builder","Build a clean, professional CV/resume in the browser and download it.","For job applications","live","https://shadowninja024.github.io/synth-cv-builder/","https://github.com/shadowninja024/synth-cv-builder"],
+ ["AI & Music","AI Song Composer","Describe a song idea and AI composes it for you — lyrics, vocals and music, like Suno. Free generation.","For making your own songs","live","https://ai-song-composer-ten.vercel.app","https://github.com/shadowninja024/ai-song-composer"],
+ ["File Sharing","AI Drop","Drop a file, get a temporary download link to share. Files auto-delete when the link expires.","For sending files to anyone quickly","live","https://ai-drop-telegram.shadowninja.workers.dev","https://github.com/shadowninja024/ai-drop"],
+ ["Bots & Automation","url-bin Telegram Bot","Send any link to the bot and it downloads the video/file and sends it back in Telegram, with quality choices for YouTube.","Personal bot — private","private","",""],
+ ["Bots & Automation","Gold Trading Bot (MT5)","Automated gold (XAUUSD) trading expert advisor for MetaTrader 5, currently proving itself on a demo account.","Personal — demo testing","wip","",""],
+ ["Personal / Private","SeedPlay","Private torrent download manager: paste a magnet link, it downloads to a server, then you grab the file at full speed. PIN-protected.","Personal — ask Sagar","private","","https://github.com/shadowninja024/Seedplay"],
+ ["Personal / Private","Piano Tutor","Falling-notes piano learning app: turn tutorials, audio or MIDI into playable notes that wait for you, with chord support.","Sagar's own piano practice","private","",""],
+ ["Personal / Private","Gate Pass Application","Fills official gate-pass PDF forms from a simple web form, output matching the original template exactly.","Work tool — private","private","",""],
+ ["Personal / Private","Shadow-VPN","VPN app with voucher codes and an admin panel. Still being finished.","In progress","wip","",""],
+ ["Personal / Private","Sagar Budget","Personal budget / expense tracker.","Personal","private","","https://github.com/shadowninja024/sagar-budget"],
+ ["Personal / Private","Media Inspector","Inspect media file details (codecs, streams, metadata) in the browser.","Personal tool","private","","https://github.com/shadowninja024/media-inspector"],
+ ["Older Open Source","DLhut","Earlier all-in-one video & audio downloader (YouTube, Facebook, Instagram, Twitter, Pinterest…).","Open source archive","arch","","https://github.com/shadowninja024/DLhut"],
+ ["Older Open Source","Telegram Drive Bots","A family of older bots: URL uploader, torrent-to-Drive, Telegram-to-Drive mirror, file streaming and more (2020–2023).","Open source archive","arch","","https://github.com/shadowninja024/URL-Uploader-Telegram-Bot"],
+ ["Older Open Source","Shadow Userbot & Robots","Telegram userbot and group-management robots from the early Shadow projects.","Open source archive","arch","","https://github.com/shadowninja024/Shadowninja_userbot"],
+];
+const cats=["All",...new Set(P.map(p=>p[0]))];
+const labels={live:"● Live — free to use",private:"🔒 Private",wip:"🛠 In progress",arch:"📦 Archive"};
+let cat="All";
+const fEl=document.getElementById('filters');
+cats.forEach(c=>{const b=document.createElement('button');b.className='chip'+(c==='All'?' on':'');b.textContent=c;b.onclick=()=>{cat=c;document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()};fEl.append(b)});
+document.getElementById('q').oninput=render;
+document.getElementById('nLive').textContent=P.filter(p=>p[4]==='live').length;
+document.getElementById('nAll').textContent=P.length+'+';
+function render(){
+ const q=document.getElementById('q').value.toLowerCase();
+ const show=P.filter(p=>(cat==='All'||p[0]===cat)&&(!q||(p[1]+p[2]+p[0]).toLowerCase().includes(q)));
+ const secs=[...new Set(show.map(p=>p[0]))];
+ document.getElementById('sections').innerHTML=secs.length?secs.map(s=>
+  `<h2>${s}</h2><div class="grid">`+show.filter(p=>p[0]===s).map(p=>
+   `<article class="card"><span class="pill ${p[4]}">${labels[p[4]]}</span><h3>${p[1]}</h3><p>${p[2]}</p><span class="who">${p[3]}</span>
+    <div class="row">${p[5]?`<a class="btn open" href="${p[5]}" target="_blank" rel="noopener">Open ↗</a>`:''}${p[6]?`<a class="btn gh" href="${p[6]}" target="_blank" rel="noopener">GitHub</a>`:''}${!p[5]&&!p[6]?`<span class="note">Private — ask Sagar</span>`:''}</div></article>`).join('')+'</div>').join('')
+  :'<p class="hint" style="margin-top:30px">Nothing matched — try another word.</p>';
+}
+render();
+</script></body></html>
