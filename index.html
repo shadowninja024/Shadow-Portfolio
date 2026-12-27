@@ -34,7 +34,7 @@ details{margin-top:44px;color:var(--mut);font-size:14px;line-height:1.7}
 footer{margin-top:30px;color:var(--mut);font-size:13px;text-align:center}
 a{color:var(--acc2)}
 </style></head><body><div class="wrap" id="top">
-<header><div class="brand">SHADOW <b>HUB</b></div><span class="badge">v2.0.0</span></header>
+<header><div class="brand">SHADOW <b>HUB</b></div><span class="badge">v2.1.0</span></header>
 <h1>Hi, I'm Sagar 👋<br>I build free tools anyone can use.</h1>
 <p class="sub">Everything I've made, in one place — video &amp; music downloaders, PDF tools, AI song maker, file sharing, Telegram bots and more. Tap <b>Open</b> to use a tool right now, no install needed. Projects marked <b>Private</b> are personal — ask me if you want access.</p>
 <div class="stats">
@@ -47,6 +47,7 @@ a{color:var(--acc2)}
 <div id="sections"></div>
 <details><summary>Changelog</summary>
 <ul>
+<li><strong>v2.1.0 — 2026-12-28:</strong> Trimmed to recent projects only.</li>
 <li><strong>v2.0.0 — 2026-12-28:</strong> Full rebuild. All projects gathered in one organised page with search, categories, plain-English descriptions and Live / Private / In-progress badges.</li>
 <li><strong>v1.x — 2026-12:</strong> Original SHADOW HUB portfolio.</li>
 </ul></details>
@@ -58,7 +59,6 @@ const P=[
  ["Downloaders","ShadowDL","Paste a YouTube, Instagram, TikTok or other video link and download it as MP4 (up to 4K) or MP3. Qualities appear in seconds, no sign-up.","For anyone who wants a video or song file","live","https://shadow-dl.vercel.app","https://github.com/shadowninja024/shadow-dl"],
  ["Downloaders","Shadow URL Uploader","Give it a file link and it uploads the file for you to Telegram / cloud storage — handy for big files on slow connections.","For saving big files from a link","live","https://shadow-url-eight.vercel.app","https://github.com/shadowninja024/Shadow-url"],
  ["PDF & Documents","Free PDF Studio","Edit PDF text right in your browser (matching the original font), merge, split, compress, convert and fill documents. Files never leave your device.","For students, office work, forms","live","https://pdf-editor.shadowninja.workers.dev","https://github.com/shadowninja024/pdf-editor"],
- ["PDF & Documents","Synth CV Builder","Build a clean, professional CV/resume in the browser and download it.","For job applications","live","https://shadowninja024.github.io/synth-cv-builder/","https://github.com/shadowninja024/synth-cv-builder"],
  ["AI & Music","AI Song Composer","Describe a song idea and AI composes it for you — lyrics, vocals and music, like Suno. Free generation.","For making your own songs","live","https://ai-song-composer-ten.vercel.app","https://github.com/shadowninja024/ai-song-composer"],
  ["File Sharing","AI Drop","Drop a file, get a temporary download link to share. Files auto-delete when the link expires.","For sending files to anyone quickly","live","https://ai-drop-telegram.shadowninja.workers.dev","https://github.com/shadowninja024/ai-drop"],
  ["Bots & Automation","url-bin Telegram Bot","Send any link to the bot and it downloads the video/file and sends it back in Telegram, with quality choices for YouTube.","Personal bot — private","private","",""],
@@ -67,11 +67,6 @@ const P=[
  ["Personal / Private","Piano Tutor","Falling-notes piano learning app: turn tutorials, audio or MIDI into playable notes that wait for you, with chord support.","Sagar's own piano practice","private","",""],
  ["Personal / Private","Gate Pass Application","Fills official gate-pass PDF forms from a simple web form, output matching the original template exactly.","Work tool — private","private","",""],
  ["Personal / Private","Shadow-VPN","VPN app with voucher codes and an admin panel. Still being finished.","In progress","wip","",""],
- ["Personal / Private","Sagar Budget","Personal budget / expense tracker.","Personal","private","","https://github.com/shadowninja024/sagar-budget"],
- ["Personal / Private","Media Inspector","Inspect media file details (codecs, streams, metadata) in the browser.","Personal tool","private","","https://github.com/shadowninja024/media-inspector"],
- ["Older Open Source","DLhut","Earlier all-in-one video & audio downloader (YouTube, Facebook, Instagram, Twitter, Pinterest…).","Open source archive","arch","","https://github.com/shadowninja024/DLhut"],
- ["Older Open Source","Telegram Drive Bots","A family of older bots: URL uploader, torrent-to-Drive, Telegram-to-Drive mirror, file streaming and more (2020–2023).","Open source archive","arch","","https://github.com/shadowninja024/URL-Uploader-Telegram-Bot"],
- ["Older Open Source","Shadow Userbot & Robots","Telegram userbot and group-management robots from the early Shadow projects.","Open source archive","arch","","https://github.com/shadowninja024/Shadowninja_userbot"],
 ];
 const cats=["All",...new Set(P.map(p=>p[0]))];
 const labels={live:"● Live — free to use",private:"🔒 Private",wip:"🛠 In progress",arch:"📦 Archive"};
